@@ -16,6 +16,7 @@ import {
   Volume2,
   VolumeX,
   Pencil,
+  LogIn,
 } from "lucide-react";
 import { useResilience, PILLAR_ROUTES } from "@/context/ResilienceContext";
 import PencilPreloader from "@/components/PencilPreloader";
@@ -32,6 +33,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     toggleTheme,
     soundEnabled,
     toggleSound,
+    user,
     completedPillars,
     xp,
     level,
@@ -161,6 +163,29 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               title="Resilience Passport Progress"
             >
               <span>{completedPillars.length}/6</span>
+            </Link>
+
+            <Link
+              href="/login"
+              onClick={() => sfx.click(soundEnabled)}
+              className={`neo-btn inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-xs font-bold ${
+                user ? "bg-[var(--mint-soft)]" : "bg-[var(--accent)] text-[var(--accent-ink)]"
+              }`}
+              title={user ? `Signed in as ${user.name}` : "Demo Student Login"}
+            >
+              {user ? (
+                <>
+                  <span>{user.avatar}</span>
+                  <span className="hidden max-w-[84px] truncate sm:inline">
+                    {user.name.split(" ")[0]}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <LogIn className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Login</span>
+                </>
+              )}
             </Link>
 
             <button

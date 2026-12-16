@@ -37,12 +37,21 @@ export interface HighScores {
   urlSpotter: number;
 }
 
+export interface DemoUser {
+  name: string;
+  school: string;
+  avatar: string;
+}
+
 interface ResilienceContextValue {
   mounted: boolean;
   theme: "light" | "dark";
   toggleTheme: () => void;
   soundEnabled: boolean;
   toggleSound: () => void;
+  user: DemoUser | null;
+  loginDemo: (u: DemoUser) => void;
+  logoutDemo: () => void;
   completedPillars: string[];
   completePillar: (id: string) => void;
   xp: number;
@@ -76,6 +85,7 @@ export function ResilienceProvider({ children }: { children: React.ReactNode }) 
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [user, setUser] = useState<DemoUser | null>(null);
   const [completedPillars, setCompletedPillars] = useState<string[]>([]);
   const [xp, setXp] = useState(0);
   const [highScores, setHighScores] = useState<HighScores>({
@@ -106,6 +116,13 @@ export function ResilienceProvider({ children }: { children: React.ReactNode }) 
           document.documentElement.setAttribute("data-theme", parsed.theme);
         }
         if (typeof parsed.soundEnabled === "boolean") setSoundEnabled(parsed.soundEnabled);
+        if (parsed.user && typeof parsed.user.name === "string") {
+          setUser({
+            name: parsed.user.name,
+            school: String(parsed.user.school || ""),
+            avatar: String(parsed.user.avatar || "🛡️"),
+          });
+        }
         if (Array.isArray(parsed.completedPillars)) setCompletedPillars(parsed.completedPillars);
         if (typeof parsed.xp === "number") setXp(parsed.xp);
         if (parsed.highScores) {
@@ -137,6 +154,7 @@ export function ResilienceProvider({ children }: { children: React.ReactNode }) 
         JSON.stringify({
           theme,
           soundEnabled,
+          user,
           completedPillars,
           xp,
           highScores,
@@ -148,7 +166,7 @@ export function ResilienceProvider({ children }: { children: React.ReactNode }) 
     } catch {
       // Ignore quota errors
     }
-  }, [theme, soundEnabled, completedPillars, xp, highScores, rules, pledgeName, pledgeSchool, mounted]);
+  }, [theme, soundEnabled, user, completedPillars, xp, highScores, rules, pledgeName, pledgeSchool, mounted]);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -220,12 +238,31 @@ export function ResilienceProvider({ children }: { children: React.ReactNode }) 
     [completePillar, soundEnabled]
   );
 
+  const loginDemo = useCallback(
+    (nextUser: DemoUser) => {
+      setUser(nextUser);
+      setPledgeName((prev) => prev || nextUser.name);
+      setPledgeSchool((prev) => prev || nextUser.school);
+      sfx.levelUp(soundEnabled);
+      setXp((x) => (x === 0 ? 15 : x));
+      showToast(`Signed in as ${nextUser.name}!`);
+    },
+    [soundEnabled, showToast]
+  );
+
+  const logoutDemo = useCallback(() => {
+    sfx.click(soundEnabled);
+    setUser(null);
+    showToast("Signed out of demo session");
+  }, [soundEnabled, showToast]);
+
   const resetAll = useCallback(() => {
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
       // Ignore
     }
+    setUser(null);
     setCompletedPillars([]);
     setXp(0);
     setHighScores({
@@ -251,6 +288,9 @@ export function ResilienceProvider({ children }: { children: React.ReactNode }) 
         toggleTheme,
         soundEnabled,
         toggleSound,
+        user,
+        loginDemo,
+        logoutDemo,
         completedPillars,
         completePillar,
         xp,
