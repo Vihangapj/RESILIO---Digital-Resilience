@@ -5,7 +5,7 @@
 
 - **Participant Name:** `J.H.M. Vihanga Pahasara Jayasundara`
 - **School & Grade:** `Kekirawa Central College, Grade 10` 
-- **Live Website URL:** ``
+- **Live Website URL:** `https://resilio-sigma.vercel.app/`
 
 ---
 
@@ -85,3 +85,4 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - **AI Image Generation:** Nano Banana (Google DeepMind image generation) — used to generate the four cohesive 3D glassmorphic editorial illustrations in `public/images/` (`hero-shield.jpg`, `safety-kindness.jpg`, `balance-detox.jpg`, and `scams-passwords.jpg`).
 
 ---
+
