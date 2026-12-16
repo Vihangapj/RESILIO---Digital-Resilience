@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Tactile Neo-Studio Design System */
+:root,
+[data-theme="light"] {
+  --bg: #f6f4ee;
+  --bg-elevated: #edeae0;
+  --surface: #ffffff;
+  --surface-muted: #f2efe7;
+  --ink: #141413;
+  --border: #141413;
+  --border-subtle: rgba(20, 20, 19, 0.14);
+  --text: #141413;
+  --text-muted: #575651;
+  --text-soft: #2f2e2a;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --accent-soft: #dbeafe;
+  --mint: #10b981;
+  --mint-soft: #d1fae5;
+  --amber: #f59e0b;
+  --amber-soft: #fef3c7;
+  --coral: #f43f5e;
+  --coral-soft: #ffe4e6;
+  --violet: #7c3aed;
+  --violet-soft: #ede9fe;
+  --shadow-color: #141413;
+}
+
+[data-theme="dark"] {
+  --bg: #101217;
+  --bg-elevated: #171a22;
+  --surface: #1d212b;
+  --surface-muted: #242936;
+  --ink: #f5f5f0;
+  --border: #383e4e;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --text: #f5f5f0;
+  --text-muted: #a1a7b5;
+  --text-soft: #d4d8e2;
+  --accent: #3b82f6;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  --mint: #34d399;
+  --mint-soft: rgba(52, 211, 153, 0.16);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.16);
+  --coral: #fb7185;
+  --coral-soft: rgba(251, 113, 133, 0.16);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.18);
+  --shadow-color: #050608;
+}
+
+@layer base {
+  html {
+    max-width: 100%;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Layered so Tailwind utility overrides (bg-*, border-*, etc.) always win */
+@layer components {
+  .neo-card {
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0px 0px var(--shadow-color);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .neo-card-interactive:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--shadow-color);
+  }
+
+  .neo-btn {
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0px 0px var(--shadow-color);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  }
+
+  .neo-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px 0px var(--shadow-color);
+  }
+
+  .neo-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-color);
+  }
+
+  .neo-btn:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Custom Range Sliders (WebKit + Firefox) */
+input[type="range"].resilio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  border: 1.5px solid var(--border);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].resilio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+}
+
+input[type="range"].resilio-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #pledge-certificate,
+  #pledge-certificate * {
+    visibility: visible;
+  }
+  #pledge-certificate {
+    position: fixed;
+    inset: 20px;
+    background: #ffffff !important;
+    color: #141413 !important;
+    border: 3px solid #141413 !important;
+    box-shadow: none !important;
+  }
+}
