@@ -310,7 +310,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               <Shield className="h-4 w-4 text-[var(--accent)]" /> RESILIO
             </Link>
             <p className="mt-2.5 text-sm text-[var(--text-muted)]">
-              An interactive Next.js studio &amp; arcade built for the Inter-School Web Development Competition under the theme{" "}
+              An interactive student hub built for the Inter-School Web Development Competition under the theme{" "}
               <strong>Digital Resilience</strong>.
             </p>
             <button

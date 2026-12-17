@@ -6,7 +6,7 @@ import SiteShell from "@/components/SiteShell";
 export const metadata: Metadata = {
   title: "RESILIO — Digital Resilience Interactive Hub",
   description:
-    "An interactive multi-page Next.js platform exploring Digital Resilience: online safety, anti-cyberbullying, screen-time balance, scam detection, password defense, and mindful digital detox.",
+    "Stay safe, kind, and balanced online. Explore Digital Resilience through interactive labs, games, and practical tools for students.",
 };
 
 export default function RootLayout({
