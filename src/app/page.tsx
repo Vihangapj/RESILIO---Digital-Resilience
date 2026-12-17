@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,18 +12,19 @@ import {
   KeyRound,
   Wind,
   Gamepad2,
-  Zap,
+  Shield,
   Award,
+  LifeBuoy,
 } from "lucide-react";
 import { useResilience, PILLAR_ROUTES } from "@/context/ResilienceContext";
+import { sfx } from "@/utils/soundEffects";
 
 const PILLAR_CARDS = [
   {
     id: "safety",
     num: "01",
-    title: "Staying Safe Online",
-    subtitle: "My Digital Rules",
-    desc: "Guard personal info, audit privacy settings, and build your personal rules checklist.",
+    title: "Staying Safe Online: My Digital Rules",
+    desc: "Protect your personal information, audit app permissions, and build clear boundaries for your digital footprint.",
     href: "/safety",
     icon: Lock,
     tint: "bg-[var(--accent-soft)]",
@@ -32,9 +33,8 @@ const PILLAR_CARDS = [
   {
     id: "kindness",
     num: "02",
-    title: "Be Kind Online",
-    subtitle: "Stop Cyberbullying",
-    desc: "Practice calm, empathetic Upstander responses across real student chat scenarios.",
+    title: "Be Kind Online: Stop Cyberbullying",
+    desc: "Learn how to respond calmly, document evidence, support targeted peers, and act as an empathetic Upstander.",
     href: "/kindness",
     icon: HeartHandshake,
     tint: "bg-[var(--coral-soft)]",
@@ -43,9 +43,8 @@ const PILLAR_CARDS = [
   {
     id: "balance",
     num: "03",
-    title: "Balance Screen Time",
-    subtitle: "Healthy Habits",
-    desc: "Map your 24-hour study, leisure, sleep, and offline rhythm with live feedback.",
+    title: "Balance Your Screen Time: Healthy Habits",
+    desc: "Visualize your 24-hour study, leisure, sleep, and offline rhythm using the 20–20–20 eye rule and sleep hygiene.",
     href: "/balance",
     icon: Clock,
     tint: "bg-[var(--amber-soft)]",
@@ -54,9 +53,8 @@ const PILLAR_CARDS = [
   {
     id: "scams",
     num: "04",
-    title: "Think Before You Click",
-    subtitle: "Fake News & Scams",
-    desc: "Use the S.I.F.T. method to spot phishing links, urgent traps, and viral hoaxes.",
+    title: "Think Before You Click: Fake News & Scams",
+    desc: "Apply the S.I.F.T. fact-checking method to spot phishing links, urgent traps, and viral misinformation.",
     href: "/scams",
     icon: ShieldAlert,
     tint: "bg-[var(--violet-soft)]",
@@ -65,9 +63,8 @@ const PILLAR_CARDS = [
   {
     id: "passwords",
     num: "05",
-    title: "Strong Passwords",
-    subtitle: "Account Defense",
-    desc: "Test password crack time locally in-browser and generate memorable passphrases.",
+    title: "Strong Passwords, Strong Defense",
+    desc: "Test password crack time locally in your browser, build memorable passphrases, and protect accounts with 2FA.",
     href: "/passwords",
     icon: KeyRound,
     tint: "bg-[var(--mint-soft)]",
@@ -76,9 +73,8 @@ const PILLAR_CARDS = [
   {
     id: "detox",
     num: "06",
-    title: "Digital Detox",
-    subtitle: "Rest for Your Mind",
-    desc: "Take a 1-minute guided box-breathing reset and discover offline recharge ideas.",
+    title: "Digital Detox: Taking a Break for Your Mind",
+    desc: "Recognize digital fatigue signals early and practice guided box breathing and refreshing offline habits.",
     href: "/detox",
     icon: Wind,
     tint: "bg-[var(--accent-soft)]",
@@ -86,62 +82,105 @@ const PILLAR_CARDS = [
   },
 ];
 
+const EMERGENCY_PLANS = [
+  {
+    id: "hacked",
+    label: "I clicked a suspicious link",
+    recognize: "Close the tab immediately—do not enter any OTP, password, or personal info.",
+    respond: "Disconnect from Wi-Fi if a file downloaded, and change that account's password from a clean device.",
+    recover: "Turn on 2FA and check your email's 'Recent Login Activity' to sign out unknown devices.",
+  },
+  {
+    id: "bullied",
+    label: "Someone is bullying me online",
+    recognize: "Remember it is never your fault—do not reply in anger, which feeds the harassment.",
+    respond: "Take clear screenshots with dates/usernames, then block and report the account.",
+    recover: "Talk to a trusted parent, teacher, or school counselor and take an offline break to reset.",
+  },
+  {
+    id: "leaked",
+    label: "My password might be leaked",
+    recognize: "Check if you reused that same password on your email, school, or social accounts.",
+    respond: "Replace it everywhere with a unique 14+ character passphrase using our Password Studio.",
+    recover: "Enable an authenticator app (2FA) so a stolen password alone can never unlock your account.",
+  },
+  {
+    id: "burnout",
+    label: "I feel drained by screens",
+    recognize: "Notice signs like eye strain, comparison anxiety, or opening apps automatically.",
+    respond: "Park your phone in another room for 30 minutes and mute non-human notifications.",
+    recover: "Try the 1-minute Box Breathing reset and swap 15 minutes of scrolling for an offline walk.",
+  },
+];
+
 export default function HomePage() {
-  const { completedPillars, xp, level, rankTitle } = useResilience();
+  const { completedPillars, xp, soundEnabled } = useResilience();
+  const [activePlan, setActivePlan] = useState(EMERGENCY_PLANS[0]);
+
   const progressPct = Math.round((completedPillars.length / PILLAR_ROUTES.length) * 100);
 
   return (
     <div>
-      {/* HERO SECTION */}
+      {/* HERO SECTION — THEME-FIRST DIGITAL RESILIENCE */}
       <section className="border-b-2 border-[var(--border)] bg-[var(--bg-elevated)] py-10 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-lg border-2 border-[var(--border)] bg-[var(--amber-soft)] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
-                <Zap className="h-3.5 w-3.5 text-[var(--amber)]" />
-                Digital Resilience Studio
+              <div className="inline-flex items-center gap-2 rounded-lg border-2 border-[var(--border)] bg-[var(--mint-soft)] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
+                <Shield className="h-3.5 w-3.5 text-[var(--mint)]" />
+                Theme: Digital Resilience
               </div>
 
               <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
-                Play, Learn &amp; Build Unstoppable Digital Resilience.
+                Stay Safe. Stay Kind.{" "}
+                <span className="text-[var(--accent)]">Stay Resilient Online.</span>
               </h1>
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                Explore six interactive labs, test your reflexes in the <strong>Resilience Arcade</strong>, earn XP to level up your rank, and unlock your printable Pledge Certificate.
+                <strong>Digital Resilience</strong> is the ability to recognize online risks, respond with wisdom and empathy, and recover stronger. Explore all six student pillars—from personal digital rules and anti-cyberbullying to scam detection, password defense, and mindful detox.
               </p>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/arcade"
+                  href="/safety"
+                  onClick={() => sfx.click(soundEnabled)}
                   className="neo-btn inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)]"
                 >
-                  <Gamepad2 className="h-4 w-4" /> Enter Resilience Arcade
+                  Start 6-Pillar Journey <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/safety"
+                  href="/arcade"
+                  onClick={() => sfx.click(soundEnabled)}
                   className="neo-btn inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[var(--surface)] px-6 py-3 text-sm font-bold"
                 >
-                  Start Module 01 <ArrowRight className="h-4 w-4" />
+                  <Gamepad2 className="h-4 w-4 text-[var(--amber)]" /> Practice in Arcade
                 </Link>
               </div>
 
+              {/* 3 R's of Digital Resilience */}
               <div className="mt-8 grid grid-cols-3 gap-3">
                 <div className="neo-card rounded-xl p-3">
-                  <strong className="block font-display text-lg font-extrabold">9 Pages</strong>
-                  <span className="text-xs text-[var(--text-muted)]">Labs &amp; Arcade</span>
+                  <strong className="block font-display text-base font-extrabold text-[var(--accent)] sm:text-lg">
+                    1. Recognize
+                  </strong>
+                  <span className="text-xs text-[var(--text-muted)]">Spot risks &amp; scams</span>
                 </div>
                 <div className="neo-card rounded-xl p-3">
-                  <strong className="block font-display text-lg font-extrabold">3 Games</strong>
-                  <span className="text-xs text-[var(--text-muted)]">XP &amp; High Scores</span>
+                  <strong className="block font-display text-base font-extrabold text-[var(--mint)] sm:text-lg">
+                    2. Respond
+                  </strong>
+                  <span className="text-xs text-[var(--text-muted)]">Act safely &amp; kindly</span>
                 </div>
                 <div className="neo-card rounded-xl p-3">
-                  <strong className="block font-display text-lg font-extrabold">Lv.{level}</strong>
-                  <span className="truncate text-xs text-[var(--text-muted)]">{rankTitle}</span>
+                  <strong className="block font-display text-base font-extrabold text-[var(--violet)] sm:text-lg">
+                    3. Recover
+                  </strong>
+                  <span className="text-xs text-[var(--text-muted)]">Rest &amp; bounce back</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Hero Artwork + Passport Card */}
+            {/* Right Artwork + Resilience Passport */}
             <div className="min-w-0 lg:col-span-6">
               <div className="neo-card overflow-hidden rounded-2xl p-3.5 sm:p-4">
                 <div className="relative overflow-hidden rounded-xl border-2 border-[var(--border)] bg-[#0b0d11]">
@@ -154,7 +193,7 @@ export default function HomePage() {
                     <div className="flex items-end justify-between gap-2">
                       <div>
                         <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-300">
-                          Resilience Passport · {xp} XP
+                          Digital Resilience Passport · {xp} XP
                         </span>
                         <h2 className="font-display text-base font-bold text-white sm:text-lg">
                           Your 6-Pillar Shield
@@ -175,9 +214,9 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="mt-2.5 flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
-                    <span>{completedPillars.length} / 6 Labs Unlocked</span>
+                    <span>{completedPillars.length} / 6 Resilience Pillars Completed</span>
                     <Link href="/pledge" className="text-[var(--accent)] hover:underline">
-                      View Certificate →
+                      My Pledge →
                     </Link>
                   </div>
                 </div>
@@ -187,41 +226,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ARCADE HIGHLIGHT STRIP */}
-      <section className="border-b-2 border-[var(--border)] bg-[var(--mint-soft)] py-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
-          <div className="flex items-center gap-3.5">
-            <div className="neo-card flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)]">
-              <Gamepad2 className="h-6 w-6 text-[var(--accent)]" />
-            </div>
-            <div>
-              <h2 className="font-display text-lg font-extrabold">
-                New: Play the Digital Resilience Arcade!
-              </h2>
-              <p className="text-xs font-medium text-[var(--text-soft)] sm:text-sm">
-                Catch phishing links in 30s, tap away notification spam, and beat the Cyber Blitz trivia.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/arcade"
-            className="neo-btn inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-xl bg-[var(--surface)] px-5 py-2 text-sm font-bold"
-          >
-            Play Mini-Games <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* 6 PILLAR STUDIO CARDS */}
+      {/* 6 PILLARS OF DIGITAL RESILIENCE */}
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-                6 Interactive Modules
+                Explore the Theme
               </span>
               <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">
-                Choose Your Next Lab
+                The 6 Pillars of Digital Resilience
               </h2>
             </div>
             <Link
@@ -240,6 +254,7 @@ export default function HomePage() {
                 <Link
                   key={card.id}
                   href={card.href}
+                  onClick={() => sfx.click(soundEnabled)}
                   className="neo-card neo-card-interactive group flex flex-col justify-between rounded-2xl p-5"
                 >
                   <div>
@@ -255,30 +270,94 @@ export default function HomePage() {
                         }`}
                       >
                         {done && <Check className="h-3 w-3 text-[var(--mint)]" />}
-                        {done ? "Done" : `Pillar ${card.num}`}
+                        {done ? "Completed" : `Pillar ${card.num}`}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-lg font-extrabold group-hover:text-[var(--accent)]">
+                    <h3 className="mt-4 font-display text-lg font-extrabold leading-snug group-hover:text-[var(--accent)]">
                       {card.title}
                     </h3>
-                    <p className="font-mono text-xs font-semibold text-[var(--text-muted)]">
-                      {card.subtitle}
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-soft)]">
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-soft)]">
                       {card.desc}
                     </p>
                   </div>
 
                   <div className="mt-5 flex items-center justify-between border-t-2 border-[var(--border-subtle)] pt-3.5 text-xs font-bold">
-                    <span className="font-mono text-[var(--text-muted)]">+50 XP</span>
+                    <span className="font-mono text-[var(--text-muted)]">Interactive Lab</span>
                     <span className="inline-flex items-center gap-1 text-[var(--accent)]">
-                      Open Lab <ArrowRight className="h-3.5 w-3.5" />
+                      Explore <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
                 </Link>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* DIGITAL RESILIENCE EMERGENCY TOOLKIT (RECOGNIZE -> RESPOND -> RECOVER) */}
+      <section className="border-t-2 border-[var(--border)] bg-[var(--bg-elevated)] py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-7 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-widest text-[var(--coral)]">
+              <LifeBuoy className="h-3.5 w-3.5" /> Rapid Response Guide
+            </span>
+            <h2 className="mt-1.5 font-display text-2xl font-extrabold sm:text-3xl">
+              Digital Resilience Action Toolkit
+            </h2>
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
+              Resilience means knowing how to bounce back when things go wrong online. Select a situation below for an instant 3-step recovery plan:
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5">
+            {EMERGENCY_PLANS.map((plan) => {
+              const selected = activePlan.id === plan.id;
+              return (
+                <button
+                  key={plan.id}
+                  type="button"
+                  onClick={() => {
+                    sfx.click(soundEnabled);
+                    setActivePlan(plan);
+                  }}
+                  className={`neo-btn rounded-xl px-4 py-2.5 text-xs font-bold sm:text-sm ${
+                    selected
+                      ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                      : "bg-[var(--surface)]"
+                  }`}
+                >
+                  {plan.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <div className="neo-card rounded-2xl bg-[var(--amber-soft)] p-5">
+              <span className="font-mono text-xs font-extrabold uppercase tracking-wider">
+                Step 1 · Recognize
+              </span>
+              <p className="mt-2 text-sm font-semibold leading-relaxed">
+                {activePlan.recognize}
+              </p>
+            </div>
+            <div className="neo-card rounded-2xl bg-[var(--accent-soft)] p-5">
+              <span className="font-mono text-xs font-extrabold uppercase tracking-wider">
+                Step 2 · Respond
+              </span>
+              <p className="mt-2 text-sm font-semibold leading-relaxed">
+                {activePlan.respond}
+              </p>
+            </div>
+            <div className="neo-card rounded-2xl bg-[var(--mint-soft)] p-5">
+              <span className="font-mono text-xs font-extrabold uppercase tracking-wider">
+                Step 3 · Recover
+              </span>
+              <p className="mt-2 text-sm font-semibold leading-relaxed">
+                {activePlan.recover}
+              </p>
+            </div>
           </div>
         </div>
       </section>

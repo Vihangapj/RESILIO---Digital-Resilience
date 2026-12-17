@@ -200,7 +200,7 @@ export default function PencilPreloader({ forceShow = false, onFinish }: PencilP
 
           <div className="mt-4 flex flex-col items-center gap-2 text-center">
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-              Sketching RESILIO Studio · {progress}%
+              Sketching Digital Resilience · {progress}%
             </p>
             <button
               type="button"
