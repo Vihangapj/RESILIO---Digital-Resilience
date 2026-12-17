@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useResilience, PILLAR_ROUTES } from "@/context/ResilienceContext";
 import PencilPreloader from "@/components/PencilPreloader";
+import DummyAIChat from "@/components/DummyAIChat";
 import { ClickSpark } from "@/components/ReactBits";
 import { sfx } from "@/utils/soundEffects";
 
@@ -91,6 +92,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         onFinish={() => setReplaySketch(false)}
       />
 
+      {/* Floating Dummy AI Safety Mentor */}
+      <DummyAIChat />
+
       {/* XP / Badge Toast */}
       {toast && (
         <div
@@ -118,7 +122,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           </Link>
 
           <nav
-            className="hidden items-center gap-0.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 p-1 lg:flex"
+            className="relative isolate hidden items-center gap-0.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 p-1 lg:flex"
             aria-label="Primary Navigation"
           >
             {navItems.map((item) => {
@@ -131,7 +135,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   onClick={() => sfx.click(soundEnabled)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition sm:text-[13px] ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition sm:text-[13px] ${
                     active
                       ? "text-[var(--accent-ink)]"
                       : isArcade
@@ -143,14 +147,16 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-lg bg-[var(--accent)] shadow-[0_0_16px_rgba(34,211,238,0.35)]"
+                      className="absolute inset-0 z-0 rounded-lg bg-[var(--accent)] shadow-[0_0_16px_rgba(34,211,238,0.4)]"
                     />
                   )}
-                  {isArcade && <Gamepad2 className="h-3.5 w-3.5" />}
-                  <span>{item.label}</span>
-                  {isDone && !active && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--mint)]" title="Completed" />
-                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {isArcade && <Gamepad2 className="h-3.5 w-3.5" />}
+                    <span>{item.label}</span>
+                    {isDone && !active && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--mint)]" title="Completed" />
+                    )}
+                  </span>
                 </Link>
               );
             })}
