@@ -83,7 +83,7 @@ function getRank(xp: number): { level: number; title: string } {
 
 export function ResilienceProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [user, setUser] = useState<DemoUser | null>(null);
   const [completedPillars, setCompletedPillars] = useState<string[]>([]);

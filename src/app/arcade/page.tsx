@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Trophy, Zap, Award } from "lucide-react";
 import { useResilience } from "@/context/ResilienceContext";
 import PageHeader from "@/components/PageHeader";
+import { ScrollReveal3D, AuroraBackground } from "@/components/ReactBits";
 import {
   PhishCatcherGame,
   DetoxFilterGame,
@@ -19,7 +20,8 @@ export default function ArcadePage() {
   const { xp, level, rankTitle, highScores } = useResilience();
 
   return (
-    <div>
+    <div className="relative overflow-hidden">
+      <AuroraBackground />
       <PageHeader
         eyebrow="Resilience Arcade · 7 Mini-Games"
         title="Play, Defend & Level Up"
@@ -75,17 +77,17 @@ export default function ArcadePage() {
             </div>
           </div>
 
-          {/* 7 Mini-Games Grid */}
+          {/* 7 Mini-Games Grid with 3D Scroll Reveals */}
           <div className="grid gap-6 lg:grid-cols-2">
-            <PhishCatcherGame />
-            <DetoxFilterGame />
-            <ResilienceMemoryGame />
-            <VaultDefenseGame />
-            <EmojiCyberDecoder />
-            <FakeUrlDetective />
-            <div className="lg:col-span-2">
+            <ScrollReveal3D delay={0.02}><PhishCatcherGame /></ScrollReveal3D>
+            <ScrollReveal3D delay={0.06}><DetoxFilterGame /></ScrollReveal3D>
+            <ScrollReveal3D delay={0.08}><ResilienceMemoryGame /></ScrollReveal3D>
+            <ScrollReveal3D delay={0.12}><VaultDefenseGame /></ScrollReveal3D>
+            <ScrollReveal3D delay={0.14}><EmojiCyberDecoder /></ScrollReveal3D>
+            <ScrollReveal3D delay={0.18}><FakeUrlDetective /></ScrollReveal3D>
+            <ScrollReveal3D delay={0.2} className="lg:col-span-2">
               <CyberQuizBlitz />
-            </div>
+            </ScrollReveal3D>
           </div>
         </div>
       </section>

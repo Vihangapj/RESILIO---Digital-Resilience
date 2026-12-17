@@ -17,6 +17,21 @@ import {
   LifeBuoy,
 } from "lucide-react";
 import { useResilience, PILLAR_ROUTES } from "@/context/ResilienceContext";
+import {
+  BlurText,
+  DecryptedText,
+  ShinyText,
+  SpotlightCard,
+  CountUp,
+  Magnet,
+  TiltedCard,
+  AuroraBackground,
+  CyberGlobe3D,
+  ScrollReveal3D,
+  DottedWavesBackground,
+  ScrollVelocityBanner,
+  TerminalReplay,
+} from "@/components/ReactBits";
 import { sfx } from "@/utils/soundEffects";
 
 const PILLAR_CARDS = [
@@ -29,6 +44,7 @@ const PILLAR_CARDS = [
     icon: Lock,
     tint: "bg-[var(--accent-soft)]",
     iconColor: "text-[var(--accent)]",
+    spotlight: "rgba(34, 211, 238, 0.16)",
   },
   {
     id: "kindness",
@@ -39,6 +55,7 @@ const PILLAR_CARDS = [
     icon: HeartHandshake,
     tint: "bg-[var(--coral-soft)]",
     iconColor: "text-[var(--coral)]",
+    spotlight: "rgba(244, 63, 94, 0.15)",
   },
   {
     id: "balance",
@@ -49,6 +66,7 @@ const PILLAR_CARDS = [
     icon: Clock,
     tint: "bg-[var(--amber-soft)]",
     iconColor: "text-[var(--amber)]",
+    spotlight: "rgba(245, 158, 11, 0.15)",
   },
   {
     id: "scams",
@@ -59,6 +77,7 @@ const PILLAR_CARDS = [
     icon: ShieldAlert,
     tint: "bg-[var(--violet-soft)]",
     iconColor: "text-[var(--violet)]",
+    spotlight: "rgba(167, 139, 250, 0.16)",
   },
   {
     id: "passwords",
@@ -69,6 +88,7 @@ const PILLAR_CARDS = [
     icon: KeyRound,
     tint: "bg-[var(--mint-soft)]",
     iconColor: "text-[var(--mint)]",
+    spotlight: "rgba(16, 185, 129, 0.16)",
   },
   {
     id: "detox",
@@ -79,6 +99,7 @@ const PILLAR_CARDS = [
     icon: Wind,
     tint: "bg-[var(--accent-soft)]",
     iconColor: "text-[var(--accent)]",
+    spotlight: "rgba(34, 211, 238, 0.16)",
   },
 ];
 
@@ -120,114 +141,143 @@ export default function HomePage() {
   const progressPct = Math.round((completedPillars.length / PILLAR_ROUTES.length) * 100);
 
   return (
-    <div>
-      {/* HERO SECTION — THEME-FIRST DIGITAL RESILIENCE */}
-      <section className="border-b-2 border-[var(--border)] bg-[var(--bg-elevated)] py-10 sm:py-16">
+    <div className="relative overflow-hidden">
+      {/* React Bits Animated Aurora Mesh */}
+      <AuroraBackground />
+
+      {/* HERO SECTION */}
+      <section className="relative border-b border-[var(--border)] py-12 sm:py-16 lg:py-20">
+        {/* React Bits Dotted Waves 3D Perspective Backdrop */}
+        <DottedWavesBackground className="absolute inset-0 h-full w-full opacity-55" />
+        {/* Live 60fps 3D Rotating Cyber Globe Backdrop */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 opacity-50 lg:block">
+          <CyberGlobe3D className="h-full w-full" />
+        </div>
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-lg border-2 border-[var(--border)] bg-[var(--mint-soft)] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
-                <Shield className="h-3.5 w-3.5 text-[var(--mint)]" />
-                Theme: Digital Resilience
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
+                <Shield className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <ShinyText text="Theme: Digital Resilience" />
               </div>
 
-              <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
-                Stay Safe. Stay Kind.{" "}
-                <span className="text-[var(--accent)]">Stay Resilient Online.</span>
+              <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+                <BlurText text="Stay Safe. Stay Kind." />{" "}
+                <span className="text-[var(--accent)]">
+                  <DecryptedText text="Stay Resilient Online." speed={24} />
+                </span>
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                <strong>Digital Resilience</strong> is the ability to recognize online risks, respond with wisdom and empathy, and recover stronger. Explore all six student pillars—from personal digital rules and anti-cyberbullying to scam detection, password defense, and mindful detox.
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+                <strong>Digital Resilience</strong> is the power to recognize online risks, respond with wisdom and empathy, and recover stronger. Explore all six student pillars—from digital rules and kindness to scam defense and mindful detox.
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/safety"
-                  onClick={() => sfx.click(soundEnabled)}
-                  className="neo-btn inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)]"
-                >
-                  Start 6-Pillar Journey <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/arcade"
-                  onClick={() => sfx.click(soundEnabled)}
-                  className="neo-btn inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[var(--surface)] px-6 py-3 text-sm font-bold"
-                >
-                  <Gamepad2 className="h-4 w-4 text-[var(--amber)]" /> Practice in Arcade
-                </Link>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Magnet>
+                  <Link
+                    href="/safety"
+                    onClick={() => sfx.click(soundEnabled)}
+                    className="neo-btn inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] sm:w-auto"
+                  >
+                    Start 6-Pillar Journey <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Magnet>
+                <Magnet>
+                  <Link
+                    href="/arcade"
+                    onClick={() => sfx.click(soundEnabled)}
+                    className="neo-btn inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--surface)] px-6 py-3 text-sm font-bold sm:w-auto"
+                  >
+                    <Gamepad2 className="h-4 w-4 text-[var(--amber)]" /> Practice in Arcade
+                  </Link>
+                </Magnet>
               </div>
 
               {/* 3 R's of Digital Resilience */}
               <div className="mt-8 grid grid-cols-3 gap-3">
-                <div className="neo-card rounded-xl p-3">
+                <SpotlightCard className="rounded-xl p-3.5">
                   <strong className="block font-display text-base font-extrabold text-[var(--accent)] sm:text-lg">
                     1. Recognize
                   </strong>
                   <span className="text-xs text-[var(--text-muted)]">Spot risks &amp; scams</span>
-                </div>
-                <div className="neo-card rounded-xl p-3">
+                </SpotlightCard>
+                <SpotlightCard className="rounded-xl p-3.5">
                   <strong className="block font-display text-base font-extrabold text-[var(--mint)] sm:text-lg">
                     2. Respond
                   </strong>
                   <span className="text-xs text-[var(--text-muted)]">Act safely &amp; kindly</span>
-                </div>
-                <div className="neo-card rounded-xl p-3">
+                </SpotlightCard>
+                <SpotlightCard className="rounded-xl p-3.5">
                   <strong className="block font-display text-base font-extrabold text-[var(--violet)] sm:text-lg">
                     3. Recover
                   </strong>
                   <span className="text-xs text-[var(--text-muted)]">Rest &amp; bounce back</span>
-                </div>
+                </SpotlightCard>
               </div>
             </div>
 
-            {/* Right Artwork + Resilience Passport */}
+            {/* Right Artwork + 3D Tilted Passport */}
             <div className="min-w-0 lg:col-span-6">
-              <div className="neo-card overflow-hidden rounded-2xl p-3.5 sm:p-4">
-                <div className="relative overflow-hidden rounded-xl border-2 border-[var(--border)] bg-[#0b0d11]">
-                  <img
-                    src="/images/hero-shield.jpg"
-                    alt="3D glassmorphic Digital Resilience Shield"
-                    className="h-52 w-full object-cover sm:h-64"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
-                    <div className="flex items-end justify-between gap-2">
-                      <div>
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-300">
-                          Digital Resilience Passport · {xp} XP
+              <TiltedCard tiltStrength={8}>
+                <SpotlightCard className="rounded-2xl p-3.5 sm:p-4">
+                  <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-[#06080d]">
+                    <img
+                      src="/images/hero-shield.jpg"
+                      alt="3D glassmorphic Digital Resilience Shield"
+                      className="h-52 w-full object-cover sm:h-64"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4">
+                      <div className="flex items-end justify-between gap-2">
+                        <div>
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-300">
+                            Digital Resilience Passport · <CountUp to={xp} suffix=" XP" />
+                          </span>
+                          <h2 className="font-display text-base font-bold text-white sm:text-lg">
+                            Your 6-Pillar Shield
+                          </h2>
+                        </div>
+                        <span className="rounded-lg border border-cyan-400/30 bg-black/75 px-2.5 py-1 font-mono text-xs font-bold text-cyan-300">
+                          <CountUp to={progressPct} suffix="% Ready" />
                         </span>
-                        <h2 className="font-display text-base font-bold text-white sm:text-lg">
-                          Your 6-Pillar Shield
-                        </h2>
                       </div>
-                      <span className="rounded-lg border border-white/20 bg-black/75 px-2.5 py-1 font-mono text-xs font-bold text-teal-300">
-                        {progressPct}% Ready
-                      </span>
                     </div>
                   </div>
-                </div>
 
-                <div className="mt-3.5">
-                  <div className="h-2.5 w-full overflow-hidden rounded-full border-2 border-[var(--border)] bg-[var(--surface-muted)]">
-                    <div
-                      className="h-full bg-[var(--mint)] transition-all duration-500"
-                      style={{ width: `${progressPct}%` }}
-                    />
+                  <div className="mt-3.5">
+                    <div className="h-2 w-full overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface-muted)]">
+                      <div
+                        className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500"
+                        style={{ width: `${progressPct}%` }}
+                      />
+                    </div>
+                    <div className="mt-2.5 flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+                      <span>{completedPillars.length} / 6 Resilience Pillars Completed</span>
+                      <Link href="/pledge" className="text-[var(--accent)] hover:underline">
+                        My Pledge →
+                      </Link>
+                    </div>
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
-                    <span>{completedPillars.length} / 6 Resilience Pillars Completed</span>
-                    <Link href="/pledge" className="text-[var(--accent)] hover:underline">
-                      My Pledge →
-                    </Link>
-                  </div>
-                </div>
-              </div>
+                </SpotlightCard>
+              </TiltedCard>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6 PILLARS OF DIGITAL RESILIENCE */}
-      <section className="py-12 sm:py-16">
+      {/* REACT BITS SCROLL VELOCITY BANNER */}
+      <ScrollVelocityBanner
+        items={[
+          "Staying Safe Online",
+          "Be Kind Online",
+          "Balance Screen Time",
+          "Think Before You Click",
+          "Strong Passwords",
+          "Digital Detox",
+        ]}
+      />
+
+      {/* 6 PILLARS OF DIGITAL RESILIENCE (WITH REACT BITS SPOTLIGHT CARDS) */}
+      <section className="py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -247,57 +297,82 @@ export default function HomePage() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PILLAR_CARDS.map((card) => {
+            {PILLAR_CARDS.map((card, i) => {
               const done = completedPillars.includes(card.id);
               const Icon = card.icon;
               return (
-                <Link
-                  key={card.id}
-                  href={card.href}
-                  onClick={() => sfx.click(soundEnabled)}
-                  className="neo-card neo-card-interactive group flex flex-col justify-between rounded-2xl p-5"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[var(--border)] ${card.tint} ${card.iconColor}`}
+                <ScrollReveal3D key={card.id} delay={i * 0.06} className="h-full">
+                  <Link
+                    href={card.href}
+                    onClick={() => sfx.click(soundEnabled)}
+                    className="group block h-full"
+                  >
+                    <TiltedCard tiltStrength={7} className="h-full rounded-2xl">
+                      <SpotlightCard
+                        spotlightColor={card.spotlight}
+                        className="neo-card-interactive flex h-full flex-col justify-between rounded-2xl p-5"
                       >
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-lg border-2 border-[var(--border)] px-2.5 py-1 font-mono text-[11px] font-bold ${
-                          done ? "bg-[var(--mint-soft)]" : "bg-[var(--surface-muted)]"
-                        }`}
-                      >
-                        {done && <Check className="h-3 w-3 text-[var(--mint)]" />}
-                        {done ? "Completed" : `Pillar ${card.num}`}
-                      </span>
-                    </div>
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] ${card.tint} ${card.iconColor}`}
+                            >
+                              <Icon className="h-5 w-5" />
+                            </span>
+                            <span
+                              className={`inline-flex items-center gap-1 rounded-lg border border-[var(--border)] px-2.5 py-1 font-mono text-[11px] font-bold ${
+                                done ? "bg-[var(--mint-soft)]" : "bg-[var(--surface-muted)]"
+                              }`}
+                            >
+                              {done && <Check className="h-3 w-3 text-[var(--mint)]" />}
+                              {done ? "Completed" : `Pillar ${card.num}`}
+                            </span>
+                          </div>
 
-                    <h3 className="mt-4 font-display text-lg font-extrabold leading-snug group-hover:text-[var(--accent)]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-soft)]">
-                      {card.desc}
-                    </p>
-                  </div>
+                          <h3 className="mt-4 font-display text-lg font-extrabold leading-snug group-hover:text-[var(--accent)]">
+                            {card.title}
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                            {card.desc}
+                          </p>
+                        </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t-2 border-[var(--border-subtle)] pt-3.5 text-xs font-bold">
-                    <span className="font-mono text-[var(--text-muted)]">Interactive Lab</span>
-                    <span className="inline-flex items-center gap-1 text-[var(--accent)]">
-                      Explore <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </Link>
+                        <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 text-xs font-bold">
+                          <span className="font-mono text-[var(--text-muted)]">Interactive Lab</span>
+                          <span className="inline-flex items-center gap-1 text-[var(--accent)]">
+                            Explore <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                          </span>
+                        </div>
+                      </SpotlightCard>
+                    </TiltedCard>
+                  </Link>
+                </ScrollReveal3D>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* DIGITAL RESILIENCE EMERGENCY TOOLKIT (RECOGNIZE -> RESPOND -> RECOVER) */}
-      <section className="border-t-2 border-[var(--border)] bg-[var(--bg-elevated)] py-12 sm:py-16">
+      {/* LIVE TERMINAL REPLAY + DIGITAL RESILIENCE ACTION TOOLKIT */}
+      <section className="border-t border-[var(--border)] bg-[var(--bg-elevated)] py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <ScrollReveal3D className="mb-12 grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+                Live Resilience Check
+              </span>
+              <h2 className="mt-1.5 font-display text-2xl font-extrabold sm:text-3xl">
+                Always Ready. Always Protected.
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                Watch how all six pillars work together in real time—combining smart privacy rules, kindness, balanced habits, phishing detection, strong passphrases, and mindful breaks.
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <TerminalReplay />
+            </div>
+          </ScrollReveal3D>
+
           <div className="mb-7 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-widest text-[var(--coral)]">
               <LifeBuoy className="h-3.5 w-3.5" /> Rapid Response Guide
@@ -334,30 +409,30 @@ export default function HomePage() {
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <div className="neo-card rounded-2xl bg-[var(--amber-soft)] p-5">
-              <span className="font-mono text-xs font-extrabold uppercase tracking-wider">
+            <SpotlightCard spotlightColor="rgba(245, 158, 11, 0.16)" className="rounded-2xl p-5">
+              <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-[var(--amber)]">
                 Step 1 · Recognize
               </span>
               <p className="mt-2 text-sm font-semibold leading-relaxed">
                 {activePlan.recognize}
               </p>
-            </div>
-            <div className="neo-card rounded-2xl bg-[var(--accent-soft)] p-5">
-              <span className="font-mono text-xs font-extrabold uppercase tracking-wider">
+            </SpotlightCard>
+            <SpotlightCard spotlightColor="rgba(34, 211, 238, 0.16)" className="rounded-2xl p-5">
+              <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
                 Step 2 · Respond
               </span>
               <p className="mt-2 text-sm font-semibold leading-relaxed">
                 {activePlan.respond}
               </p>
-            </div>
-            <div className="neo-card rounded-2xl bg-[var(--mint-soft)] p-5">
-              <span className="font-mono text-xs font-extrabold uppercase tracking-wider">
+            </SpotlightCard>
+            <SpotlightCard spotlightColor="rgba(16, 185, 129, 0.16)" className="rounded-2xl p-5">
+              <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-[var(--mint)]">
                 Step 3 · Recover
               </span>
               <p className="mt-2 text-sm font-semibold leading-relaxed">
                 {activePlan.recover}
               </p>
-            </div>
+            </SpotlightCard>
           </div>
         </div>
       </section>
